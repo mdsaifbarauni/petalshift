@@ -511,10 +511,12 @@ $("export").onclick = () => {
   $("choices").hidden = $("render").hidden = false;
   if (url) URL.revokeObjectURL(url);
   url = null;
+  window.Review?.reset();
   stats();
   $("save").showModal();
 };
 function cancel() {
+  if (window.Review?.sharing()) return;
   if (busy) {
     abort = true;
     $("status").textContent = "Stopping…";
@@ -692,11 +694,13 @@ $("render").onclick = async () => {
     result.download = "petalshift-" + o.shape.toLowerCase() + "." + ext;
     result.textContent = "Download " + ext.toUpperCase();
     result.hidden = false;
+    try { window.Review?.capture(blob, photos, o, pos, drawFrame, out); } catch (e) { console.warn("Optional review unavailable", e.name); }
     $("status").textContent =
       "Ready to save · " + (blob.size / 1048576).toFixed(1) + " MB";
   } catch (e) {
     if (abort) $("save").close();
     else {
+      window.Review?.event(o.shape,"failure");
       $("status").textContent =
         "Export failed. Try HD or PNG in a recent browser.";
       $("choices").hidden = $("render").hidden = false;

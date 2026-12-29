@@ -1,0 +1,16 @@
+{
+  "name": "petalshift",
+  "version": "2.0.0",
+  "description": "Turn a photo into a glowing rose, let it scatter into thousands of particles, then watch the next photo appear. Petalshift is a browser-based editor for short videos and stills. Photos stay on your device.",
+  "scripts": {
+    "test": "node --test studio.test.cjs review.test.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
+    "@vercel/blob": "3.0.1"
+  },
+  "private": true
+}
