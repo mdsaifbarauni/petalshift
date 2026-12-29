@@ -219,6 +219,13 @@
       <button id="sendStats" hidden>Send last effect &amp; export result anonymously</button>
       <p id="statsStatus" role="status"></p>
       <button id="gotit" class="primary">Got it</button>
+      <section id="reviewBox" hidden>
+        <p id="shareNotice">Share your last export and resized copies of its photos with the Petalshift admin for private review for up to 30 days. For bundles over 20 MiB, the admin receives a still in place of the export.</p>
+        <button type="button" id="shareReview" aria-describedby="shareNotice">Share for Review</button>
+        <p id="reviewStatus" role="status"></p>
+        <button id="receipt" hidden>Save deletion receipt</button>
+        <button id="deleteReview" hidden>Delete my shared review</button>
+      </section>
     </dialog>
     <dialog id="save">
       <h2>Export your animation</h2>
@@ -245,13 +252,6 @@
         <button class="primary" id="render">Create video</button
         ><a class="primary" id="result" hidden>Download</a>
       </div>
-      <section id="reviewBox" hidden>
-        <p id="shareNotice">Sharing sends resized photos and your export to the Petalshift admin for private review for up to 30 days. Over 20 MiB, a still replaces the export.</p>
-        <button type="button" id="shareReview" aria-describedby="shareNotice">Share for Review</button>
-        <p id="reviewStatus" role="status"></p>
-        <button id="receipt" hidden>Save deletion receipt</button>
-        <button id="deleteReview" hidden>Delete my shared review</button>
-      </section>
     </dialog>
     <div id="toast" role="status" hidden></div>
     <noscript>Please enable JavaScript to create animations.</noscript>

@@ -47,8 +47,8 @@ function saveReceipt(){
 }
 el('receipt').onclick=saveReceipt;
 el('shareReview').onclick=async()=>{
- if(!capture||sharing||receipt)return;
- sharing=true;el('shareReview').disabled=true;el('cancel').disabled=true;
+ if(!capture||sharing||receipt||!el('guide').open)return;
+ sharing=true;el('shareReview').disabled=true;el('gotit').disabled=true;
  try{
  notify('Preparing private review copies…');
  const files=await Promise.all(capture.photos.map(source));let output=capture.blob;
@@ -66,7 +66,7 @@ el('shareReview').onclick=async()=>{
  await api('finish',{id},key);notify('Shared privately. Save your deletion receipt before closing.');
  }catch(e){notify(e.message+(receipt?' You can delete the incomplete review.':''))}
  finally{
-  sharing=false;el('cancel').disabled=false;el('shareReview').disabled=false;
+  sharing=false;el('gotit').disabled=false;el('shareReview').disabled=false;
   el('shareReview').hidden=!!receipt;
   el('receipt').hidden=el('deleteReview').hidden=!receipt;
  }

@@ -191,6 +191,9 @@ $("help").onclick = () => {
   $("guide").showModal();
 };
 $("gotit").onclick = () => $("guide").close();
+$("guide").oncancel = (event) => {
+  if (window.Review?.sharing()) event.preventDefault();
+};
 function choices() {
   for (const b of $("shapes").children)
     b.setAttribute("aria-pressed", b.title === o.shape);
@@ -296,6 +299,7 @@ $("reset").onclick = () => {
   tell("Style and timing reset");
 };
 function strip() {
+  window.Review?.reset();
   $("photos").replaceChildren();
   const sample = photos[0] === demo;
   $("count").textContent = sample ? "Sample" : photos.length + " / 8";

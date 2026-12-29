@@ -30,7 +30,7 @@ The Canvas renderer samples image colors, applies a moving pixel mask and guides
 
 - **Limits** · 25 MiB and 64 megapixels per input. Sources are scaled to a maximum long edge of 1920 pixels. Browser support for AVIF varies.
 - **Video** · Silent 720p or 1080p. WebCodecs targets 30 fps H.264 MP4. Other devices use real-time MediaRecorder with MP4 or WebM when available. Use a recent browser over HTTPS or localhost. Some mobile browsers may only support PNG. If memory is tight, choose HD and 10k particles.
-- **Privacy** · The app keeps pictures in tab memory. Reloading clears the project. After exporting, choose **Share for Review** to send a private review. Downloading alone sends nothing. Only select photos you have permission to use.
+- **Privacy** · The app keeps pictures in tab memory. Reloading clears the project. After exporting, close the download dialog and choose **How to use → Share for Review** to send a private review. Downloading alone sends nothing. Only select photos you have permission to use.
 
 ## Development
 
