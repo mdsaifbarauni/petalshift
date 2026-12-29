@@ -215,7 +215,9 @@
           while exporting. Add music in your social app.
         </li>
       </ol>
-      <p>Photos stay in this tab. Reloading clears your edits.</p>
+      <p>Photos stay in this tab unless you choose Share for Review. Reloading clears your edits.</p>
+      <button id="sendStats" hidden>Send last effect &amp; export result anonymously</button>
+      <p id="statsStatus" role="status"></p>
       <button id="gotit" class="primary">Got it</button>
     </dialog>
     <dialog id="save">
@@ -237,22 +239,19 @@
       </div>
       <progress id="progress" value="0" max="1" hidden></progress>
       <p id="status" role="status"></p>
-      <details id="reviewBox" hidden>
-        <summary>Optional feedback</summary>
-        <p id="shareNotice">Share resized copies of your photos and the output with the Petalshift admin for private review for up to 30 days. Bundles over 20 MiB use a preview still. Only share photos you have permission to send.</p>
-        <button id="shareReview" aria-describedby="shareNotice">Upload photos &amp; output for review</button>
-        <p id="reviewStatus" role="status"></p>
-        <button id="deleteReview" hidden>Delete my shared review</button>
-        <button id="receipt" hidden>Save deletion receipt</button>
-        <button id="sendStats">Send anonymous effect &amp; export result only</button>
-        <p id="statsStatus" role="status"></p>
-      </details>
       <div class="row">
         <button id="cancel">Close</button>
         <div></div>
         <button class="primary" id="render">Create video</button
         ><a class="primary" id="result" hidden>Download</a>
       </div>
+      <section id="reviewBox" hidden>
+        <p id="shareNotice">Sharing sends resized photos and your export to the Petalshift admin for private review for up to 30 days. Over 20 MiB, a still replaces the export.</p>
+        <button type="button" id="shareReview" aria-describedby="shareNotice">Share for Review</button>
+        <p id="reviewStatus" role="status"></p>
+        <button id="receipt" hidden>Save deletion receipt</button>
+        <button id="deleteReview" hidden>Delete my shared review</button>
+      </section>
     </dialog>
     <div id="toast" role="status" hidden></div>
     <noscript>Please enable JavaScript to create animations.</noscript>

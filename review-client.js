@@ -15,8 +15,8 @@ async function source(img){
  return canvasBlob(c,'image/jpeg',.83)
 }
 function event(shape,outcome){
- el('reviewBox').hidden=false;
- el('shareReview').hidden=el('shareNotice').hidden=outcome!=='success';
+ el('sendStats').hidden=false;
+ el('statsStatus').textContent='';
  el('sendStats').disabled=false;
  el('sendStats').onclick=async()=>{
   el('sendStats').disabled=true;
@@ -29,7 +29,7 @@ window.Review={
  sharing:()=>sharing,
  reset(){
  if(sharing)return;
- capture=null;receipt=null;el('reviewBox').hidden=true;el('reviewBox').open=false;el('statsStatus').textContent='';el('shareReview').disabled=false;
+ capture=null;receipt=null;el('reviewBox').hidden=true;el('shareReview').hidden=false;el('shareReview').disabled=false;
  el('deleteReview').hidden=el('receipt').hidden=true;notify('')
  },
  capture(blob,photos,o,pos,drawFrame,out){
@@ -56,7 +56,7 @@ el('shareReview').onclick=async()=>{
  files.push(output);
  const key=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
  const {id}=await api('start',{consent:'review-v2-30days',receipt:key,settings:capture.settings,files:files.map(f=>({size:f.size,type:f.type}))});
- receipt={id,key};el('receipt').hidden=el('deleteReview').hidden=false;
+ receipt={id,key};
  for(let f=0;f<files.length;f++)for(let p=0;p*CHUNK<files[f].size;p++){
  const data=await files[f].slice(p*CHUNK,(p+1)*CHUNK).arrayBuffer();
  let binary='';const bytes=new Uint8Array(data);
@@ -65,7 +65,11 @@ el('shareReview').onclick=async()=>{
  }
  await api('finish',{id},key);notify('Shared privately. Save your deletion receipt before closing.');
  }catch(e){notify(e.message+(receipt?' You can delete the incomplete review.':''))}
- finally{sharing=false;el('cancel').disabled=false;el('shareReview').disabled=!!receipt}
+ finally{
+  sharing=false;el('cancel').disabled=false;el('shareReview').disabled=false;
+  el('shareReview').hidden=!!receipt;
+  el('receipt').hidden=el('deleteReview').hidden=!receipt;
+ }
 };
 el('deleteReview').onclick=async()=>{
  if(!receipt||sharing||!confirm('Permanently delete this shared review?'))return;

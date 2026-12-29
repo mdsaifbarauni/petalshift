@@ -91,7 +91,11 @@ test("local rendering, mobile layout, photo order and PNG download", async () =>
     assert.equal(bytes.readUInt32BE(16), 1080);
     assert.equal(bytes.readUInt32BE(20), 1920);
     assert.equal(await page.locator('dialog input[type=checkbox]').count(),0);
-    await page.click('#reviewBox summary');
+    assert.equal(await page.locator('#reviewBox summary').count(),0);
+    assert.equal(await page.locator('#shareReview').innerText(),'Share for Review');
+    assert.ok(await page.locator('#shareReview').isVisible());
+    assert.ok(await page.locator('#shareNotice').isVisible());
+    assert.ok(await page.locator('#sendStats').isHidden());
     assert.deepEqual(errors, []);
     const actions=[];
     await page.route('**/api/review?*', route=>{
@@ -105,10 +109,14 @@ test("local rendering, mobile layout, photo order and PNG download", async () =>
     assert.ok(actions.includes('upload'));
     assert.equal(actions.at(-1),'finish');
     assert.ok(!actions.includes('analytics'));
+    assert.ok(await page.locator('#receipt').isVisible());
+    assert.ok(await page.locator('#deleteReview').isVisible());
+    await page.click('#cancel');
+    await page.click('#help');
     await page.click('#sendStats');
     await page.waitForFunction(()=>document.querySelector('#statsStatus').textContent.includes('result sent'));
     assert.equal(actions.at(-1),'analytics');
-    await page.click("#cancel");
+    await page.click('#gotit');
     await page.click("#export");
     await page.selectOption("#format", "video");
     await page.click("#render");

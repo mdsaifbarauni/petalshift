@@ -746,10 +746,15 @@ progress {
     height: 65px;
   }
 }
-#reviewBox summary{cursor:pointer;color:var(--sub);font-size:14px;padding:5px 0}
-#reviewBox button{max-width:100%;white-space:normal;height:auto;padding:10px 12px;margin:4px 0}
-#reviewBox #sendStats{font-size:12px;color:var(--sub)}
-#reviewBox{border-top:1px solid var(--line);padding-top:14px;margin:16px 0}#reviewBox p{font-size:12px;margin:9px 0}
+#reviewBox{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+#reviewBox p{font-size:13px;line-height:1.5;margin:0 0 10px}
+#reviewStatus:empty,#statsStatus:empty{display:none}
+#reviewBox button,#sendStats{max-width:100%;white-space:normal;height:auto;padding:11px 12px}
+#reviewBox button{width:100%;justify-content:center;margin-top:5px}
+#reviewBox #shareReview{color:var(--pink);background:transparent;border:1px solid #69405b}
+#reviewBox #shareReview:hover{background:#32222e}
+#reviewBox #reviewStatus{margin:9px 0 0}
+#sendStats{font-size:13px;margin:0 0 12px}
 .admin-shell{display:block;max-width:1100px;margin:0 auto;padding:28px 18px 64px}
 .admin-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .admin-header h1{margin:0;font-size:clamp(1.7rem,4vw,2.8rem)}
