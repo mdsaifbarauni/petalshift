@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111115" />
+    <title>Petalshift — Photo to particle animation studio</title>
+    <meta
+      name="description"
+      content="Turn photos into glowing flowers, hearts and butterflies. Customize the particles and download your video right in your browser."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="mp4-muxer.js"></script>
+    <script defer src="bloom.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <h1><img width="38" alt="" src="mark.svg" />Petalshift</h1>
+        <span class="tag">Animation studio</span>
+        <div></div>
+        <button id="help" aria-label="How to use">
+          <i>help</i><span>How to use</span>
+        </button>
+        <button id="export" class="primary" disabled>
+          <i>download</i>Export<span> video</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div class="card" id="player">
+          <div class="row bar">
+            <h2><i>screen</i>Preview</h2>
+            <div></div>
+            <label class="aspect"
+              ><i>ratio</i
+              ><select id="ratio" aria-label="Aspect ratio">
+                <option>16:9</option>
+                <option>9:16</option>
+                <option>4:5</option>
+                <option>1:1</option></select
+              ><i>down</i></label
+            >
+            <button id="expand" aria-label="Expand preview">
+              <i>expand</i>
+            </button>
+          </div>
+          <div class="stage">
+            <canvas id="video" aria-label="Photo to particles preview"></canvas>
+          </div>
+          <div class="row playback">
+            <button id="play" aria-label="Play" disabled><i>play</i></button>
+            <time id="elapsed">0:00</time
+            ><input
+              type="range"
+              id="seek"
+              min="0"
+              max="10000"
+              aria-label="Seek"
+            /><time id="total">0:08</time>
+            <button id="loop" aria-label="Loop playback" aria-pressed="true">
+              <i>loop</i>
+            </button>
+          </div>
+        </div>
+        <div id="media" class="card">
+          <div class="row">
+            <h2><i>image</i>Photos</h2>
+            <span id="count"></span>
+            <div></div>
+            <span id="order" hidden
+              ><button id="prev" title="Move earlier">←</button
+              ><button id="next" title="Move later">→</button></span
+            >
+            <small><i>lock</i>On your device</small>
+          </div>
+          <div id="strip">
+            <div id="photos"></div>
+            <button id="add" disabled>
+              <i>plus</i>Add photos <small>or drop here</small>
+            </button>
+          </div>
+          <input
+            type="file"
+            hidden
+            multiple
+            id="files"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+          />
+        </div>
+      </section>
+      <aside class="card">
+        <div class="row bar">
+          <h2><i>sliders</i>Customize</h2>
+          <div></div>
+          <button id="reset"><i>reset</i>Reset</button>
+        </div>
+        <div class="settings">
+          <h3>Particle shape</h3>
+          <div id="shapes"></div>
+          <div class="row">
+            <h3>Color theme</h3>
+            <span id="themeName"></span>
+          </div>
+          <div id="themes"></div>
+          <label for="spread">Diffusion<output id="spreadOut"></output></label
+          ><input type="range" id="spread" min="0" max="100" value="75" />
+          <label for="glow">Glow<output id="glowOut"></output></label
+          ><input type="range" id="glow" min="0" max="100" value="60" />
+        </div>
+        <details>
+          <summary><i>motion</i>Motion &amp; timing<i>down</i></summary>
+          <div class="options">
+            <label
+              >Movement<select id="motion">
+                <option>Silk flow</option>
+                <option>Vortex</option>
+                <option>Stardust</option>
+                <option>Fountain</option>
+              </select></label
+            >
+            <label
+              >Time per photo<select id="speed">
+                <option value="4">4 seconds</option>
+                <option value="6">6 seconds</option>
+                <option value="8" selected>8 seconds</option>
+                <option value="10">10 seconds</option>
+                <option value="12">12 seconds</option>
+              </select></label
+            >
+            <label
+              >Particle count<select id="density">
+                <option value="10000">Light · 10k</option>
+                <option value="24000" selected>Fine · 24k</option>
+                <option value="48000">Ultra · 48k</option>
+              </select></label
+            >
+            <label
+              >Photo framing<select id="fit">
+                <option>Fit</option>
+                <option>Fill</option>
+              </select></label
+            >
+            <label
+              >Backdrop<input type="color" id="bg" value="#0b0611"
+            /></label>
+          </div>
+        </details>
+        <details>
+          <summary><i>type</i>Caption<i>down</i></summary>
+          <div class="options">
+            <input
+              id="caption"
+              aria-label="Caption"
+              maxlength="52"
+              placeholder="Write something…"
+            />
+            <label
+              >Typeface<select id="face">
+                <option>Serif</option>
+                <option>Modern</option>
+                <option>Mono</option>
+              </select></label
+            >
+            <label
+              >Placement<select id="place">
+                <option>Bottom</option>
+                <option>Top</option>
+                <option>Center</option>
+              </select></label
+            >
+            <label
+              >Text color<input id="ink" type="color" value="#ffffff"
+            /></label>
+          </div>
+        </details>
+      </aside>
+    </main>
+    <footer>
+      Made by
+      <a
+        href="https://github.com/mdsaifbarauni"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Md Saif Alam</a
+      >
+      ·
+      <a
+        href="https://github.com/mdsaifbarauni/petalshift"
+        target="_blank"
+        rel="noopener noreferrer"
+        >View on GitHub ↗</a
+      >
+    </footer>
+    <dialog id="guide">
+      <h2>Make your first bloom</h2>
+      <ol>
+        <li>
+          Use <b>Add photos</b> to replace the sample. Choose up to 8 photos.
+          Tap a thumbnail and use the arrows to change the order.
+        </li>
+        <li>
+          Choose <b>9:16</b> for Reels, <b>4:5</b> for posts, or keep the wide
+          canvas. Choose a shape and try <b>Photo</b> to match your colors.
+        </li>
+        <li>
+          Press play or drag the timeline. Each photo scatters into a shape and
+          reforms into the next photo. Customize the flow, caption and timing.
+        </li>
+        <li>
+          Export a silent video or save the current frame. Keep this tab visible
+          while exporting. Add music in your social app.
+        </li>
+      </ol>
+      <p>Photos stay in this tab. Reloading clears your edits.</p>
+      <button id="gotit" class="primary">Got it</button>
+    </dialog>
+    <dialog id="save">
+      <h2>Export your animation</h2>
+      <p id="stats"></p>
+      <div class="options" id="choices">
+        <label
+          >Save as<select id="format">
+            <option value="video">Video</option>
+            <option value="png">Current frame · PNG</option>
+          </select></label
+        >
+        <label
+          >Resolution<select id="quality">
+            <option value="720">HD · 720p</option>
+            <option value="1080" selected>Full HD · 1080p</option>
+          </select></label
+        >
+      </div>
+      <progress id="progress" value="0" max="1" hidden></progress>
+      <p id="status" role="status"></p>
+      <div class="row">
+        <button id="cancel">Close</button>
+        <div></div>
+        <button class="primary" id="render">Create video</button
+        ><a class="primary" id="result" hidden>Download</a>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Please enable JavaScript to create animations.</noscript>
+  </body>
+</html>
