@@ -17,6 +17,7 @@ test("local rendering, mobile layout, photo order and PNG download", async () =>
       "index.html",
       "studio.css",
       "studio.js",
+      "review-client.js",
       "bloom.js",
       "portrait.jpg",
       "mp4-muxer.js",

@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Petalshift · Review dashboard</title><link rel="stylesheet" href="studio.css"><script defer src="admin.js"></script></head>
+<body><main class="admin-shell"><header class="admin-header"><div><h1>Petalshift <span>V2</span></h1><p>Private quality review</p></div><a href="/">Open editor</a></header>
+<section id="login" class="admin-panel"><h2>Administrator sign-in</h2><p>Access only consented reviews. Never share the access key.</p><form id="loginForm"><label for="key">Access key</label><input id="key" type="password" autocomplete="current-password" required maxlength="256"><button class="primary" type="submit">Sign in</button></form></section>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="dashboard" hidden><div class="admin-header"><h2>Quality overview</h2><div><button id="refresh">Refresh</button> <button id="logout">Sign out</button></div></div><div id="metrics" class="admin-metrics"></div><section class="admin-panel"><h2>Export outcomes by effect</h2><p>Opt-in aggregate events, not unique visitors. Last 30 days.</p><div id="analytics"></div></section><h2>Consented reviews</h2><p>Media stays private. Open a review to load its files. Reviews expire after 30 days.</p><div id="reviews"></div></section></main></body></html>

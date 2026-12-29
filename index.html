@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="studio.css" />
     <script defer src="mp4-muxer.js"></script>
     <script defer src="bloom.js"></script>
-    <script defer src="studio.js"></script>
+    <script defer src="studio.js"></script><script defer src="review-client.js"></script>
   </head>
   <body>
     <header>
@@ -179,7 +179,7 @@
         </details>
       </aside>
     </main>
-    <footer>
+    <footer><a href="admin.html">Admin</a> · <a href="privacy.html">Privacy & deletion</a> · 
       Made by
       <a
         href="https://github.com/mdsaifbarauni"
@@ -236,7 +236,8 @@
         >
       </div>
       <progress id="progress" value="0" max="1" hidden></progress>
-      <p id="status" role="status"></p>
+      <label class="review-consent"><input type="checkbox" id="statsConsent"> Share anonymous export success or failure and effect choice (optional).</label>
+      <p id="status" role="status"></p><div id="reviewBox" hidden><h3>Help improve Petalshift</h3><label class="review-consent"><input type="checkbox" id="reviewConsent"> I agree to share resized source photo copies and my generated output privately with the Petalshift administrator for quality review, for up to 30 days. I have permission to share these photos.</label><p>Sharing is optional. Files over the 20 MiB review limit are replaced by a preview image. You receive a deletion receipt.</p><button id="shareReview" class="primary" disabled>Share review</button><p id="reviewStatus" role="status"></p><button id="deleteReview" hidden>Delete my shared review</button><button id="receipt" hidden>Save deletion receipt</button></div>
       <div class="row">
         <button id="cancel">Close</button>
         <div></div>

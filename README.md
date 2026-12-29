@@ -39,3 +39,29 @@ The optional browser test checks the responsive layout, six shapes, photo contro
 The example portrait is AI-generated. The bundled [mp4-muxer 5.2.2](MP4-LICENSE.txt) handles MP4 packaging. [DM Sans](OFL.txt) is self-hosted.
 
 Built by [Md Saif Alam](https://github.com/mdsaifbarauni).
+
+## V2: optional private review
+
+Petalshift's editor and exports still work locally, without an account or any
+storage connection. Only after an export, the user can explicitly share a review
+with the administrator. Source copies are resized (maximum edge 1280px) and
+re-encoded; a video over the 20 MiB bundle limit is replaced with a preview still.
+An independent unchecked option shares aggregate effect and export-outcome
+counts, not filenames, identifiers, captions or media. Hosting infrastructure
+may separately process request metadata to deliver requests.
+
+The private admin dashboard is at `/admin.html`; users can delete shared reviews
+using their private receipt at `/privacy.html`. Reviews become inaccessible
+after 30 days, with daily cleanup and Blob expiry. Incomplete uploads are removed
+after one day. Retention cleanup runs daily, so physical cleanup can lag expiry.
+Review intake is bounded at 20 MiB and 30 submissions per UTC day.
+
+Deployment requires a private Vercel Blob store connected using OIDC and a Neon
+PostgreSQL database, plus production-only environment variables:
+`DATABASE_URL`, `BLOB_STORE_ID`, `PETAL_ADMIN_HASH` (SHA-256 of a randomly
+generated high-entropy admin key), `PETAL_SESSION_SECRET` and `CRON_SECRET`
+(independent randomly generated secrets). Never commit any secret or receipt.
+The admin session is signed, Secure, HttpOnly and expires after one hour.
+Preview deployments intentionally disable the review API. Daily cleanup is
+configured in vercel.json. Review storage is optional, and failures never
+prevent local exports.
