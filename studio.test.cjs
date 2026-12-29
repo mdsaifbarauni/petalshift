@@ -90,6 +90,24 @@ test("local rendering, mobile layout, photo order and PNG download", async () =>
     const bytes = require("node:fs").readFileSync(await download.path());
     assert.equal(bytes.readUInt32BE(16), 1080);
     assert.equal(bytes.readUInt32BE(20), 1920);
+    assert.equal(await page.locator('dialog input[type=checkbox]').count(),0);
+    await page.click('#reviewBox summary');
+    assert.deepEqual(errors, []);
+    const actions=[];
+    await page.route('**/api/review?*', route=>{
+      const action=new URL(route.request().url()).searchParams.get('action');
+      actions.push(action);
+      return route.fulfill({json:action==='start'?{id:'mock'}:{ok:true}});
+    });
+    await page.click('#shareReview');
+    await page.waitForFunction(()=>document.querySelector('#reviewStatus').textContent.includes('Shared privately'));
+    assert.equal(actions[0],'start');
+    assert.ok(actions.includes('upload'));
+    assert.equal(actions.at(-1),'finish');
+    assert.ok(!actions.includes('analytics'));
+    await page.click('#sendStats');
+    await page.waitForFunction(()=>document.querySelector('#statsStatus').textContent.includes('result sent'));
+    assert.equal(actions.at(-1),'analytics');
     await page.click("#cancel");
     await page.click("#export");
     await page.selectOption("#format", "video");

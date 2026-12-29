@@ -14,16 +14,22 @@ async function source(img){
  const ctx=c.getContext('2d');ctx.fillStyle='#111';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
  return canvasBlob(c,'image/jpeg',.83)
 }
-async function event(shape,outcome){
- if(!el('statsConsent').checked)return;
- try{await api('analytics',{consent:'stats-v2',shape,outcome})}catch{}
+function event(shape,outcome){
+ el('reviewBox').hidden=false;
+ el('shareReview').hidden=el('shareNotice').hidden=outcome!=='success';
+ el('sendStats').disabled=false;
+ el('sendStats').onclick=async()=>{
+  el('sendStats').disabled=true;
+  try{await api('analytics',{consent:'stats-v2',shape,outcome});el('statsStatus').textContent='Anonymous result sent.'}
+  catch{el('statsStatus').textContent='Could not send result.';el('sendStats').disabled=false}
+ };
 }
 window.Review={
  event,
  sharing:()=>sharing,
  reset(){
  if(sharing)return;
- capture=null;receipt=null;el('reviewBox').hidden=true;el('reviewConsent').checked=false;el('shareReview').disabled=true;
+ capture=null;receipt=null;el('reviewBox').hidden=true;el('reviewBox').open=false;el('statsStatus').textContent='';el('shareReview').disabled=false;
  el('deleteReview').hidden=el('receipt').hidden=true;notify('')
  },
  capture(blob,photos,o,pos,drawFrame,out){
@@ -35,15 +41,14 @@ window.Review={
  capture={blob,photos:photos.map(p=>p.img),preview,settings};el('reviewBox').hidden=false
  }
 };
-el('reviewConsent').onchange=()=>{el('shareReview').disabled=!el('reviewConsent').checked||sharing||!!receipt};
 function saveReceipt(){
  const a=document.createElement('a'),link=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}));
  a.href=link;a.download='petalshift-deletion-receipt.json';a.click();setTimeout(()=>URL.revokeObjectURL(link),1000)
 }
 el('receipt').onclick=saveReceipt;
 el('shareReview').onclick=async()=>{
- if(!capture||sharing||receipt||!el('reviewConsent').checked)return;
- sharing=true;el('shareReview').disabled=true;el('reviewConsent').disabled=true;el('cancel').disabled=true;
+ if(!capture||sharing||receipt)return;
+ sharing=true;el('shareReview').disabled=true;el('cancel').disabled=true;
  try{
  notify('Preparing private review copies…');
  const files=await Promise.all(capture.photos.map(source));let output=capture.blob;
@@ -58,9 +63,9 @@ el('shareReview').onclick=async()=>{
  for(let j=0;j<bytes.length;j+=8192)binary+=String.fromCharCode(...bytes.subarray(j,j+8192));
  notify('Sharing file '+(f+1)+' of '+files.length+'…');await api('upload',{id,file:f,part:p,data:btoa(binary)},key)
  }
- await api('finish',{id},key);notify('Shared privately. Save your deletion receipt before closing.');saveReceipt();
+ await api('finish',{id},key);notify('Shared privately. Save your deletion receipt before closing.');
  }catch(e){notify(e.message+(receipt?' You can delete the incomplete review.':''))}
- finally{sharing=false;el('reviewConsent').disabled=false;el('cancel').disabled=false;el('shareReview').disabled=!!receipt||!el('reviewConsent').checked}
+ finally{sharing=false;el('cancel').disabled=false;el('shareReview').disabled=!!receipt}
 };
 el('deleteReview').onclick=async()=>{
  if(!receipt||sharing||!confirm('Permanently delete this shared review?'))return;

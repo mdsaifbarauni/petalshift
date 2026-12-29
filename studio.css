@@ -746,7 +746,9 @@ progress {
     height: 65px;
   }
 }
-.review-consent{display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;font-size:13px;line-height:1.5;color:var(--sub);margin:12px 0}.review-consent input{accent-color:var(--pink);margin-top:3px;flex:none}
+#reviewBox summary{cursor:pointer;color:var(--sub);font-size:14px;padding:5px 0}
+#reviewBox button{max-width:100%;white-space:normal;height:auto;padding:10px 12px;margin:4px 0}
+#reviewBox #sendStats{font-size:12px;color:var(--sub)}
 #reviewBox{border-top:1px solid var(--line);padding-top:14px;margin:16px 0}#reviewBox p{font-size:12px;margin:9px 0}
 .admin-shell{display:block;max-width:1100px;margin:0 auto;padding:28px 18px 64px}
 .admin-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
